@@ -14,9 +14,9 @@ Section 2, the Census API. The request must name:
 
 Section 3, the USAFacts connector. You expect the request to name:
 
-- the source: ____
-- the places: ____
-- the years: ____
+- the source: Bureau of Labor Statistics
+- the places: Los Angeles
+- the years: 2020-2024
 
 ## Template
 
@@ -144,6 +144,72 @@ under "Source notes".
 5. What did you compare to check the data, and what were the two
    values?
    Meta's Revenue. It matched the revenue of $164,501 (USD millions)
+
+### USAFacts connector: Los Angeles County monthly unemployment rate
+
+1. Which method did the pull use?
+
+   The USAFacts MCP connector, source `bls`, called by the agent:
+   `searchSeries` to find the series ID, then `getSeriesData` for the
+   observations. The connector returned the rows inline to the agent,
+   which saved the response unchanged as
+   `workshop-03/data/usafacts_unemployment_response.json`. The script
+   `workshop-03/pulls/usafacts_unemployment.py` turned that file into
+   `workshop-03/data/usafacts_unemployment.csv` (60 rows).
+
+2. What is the source, its URL, the date, and the exact request that
+   would repeat the pull?
+
+   - Source: U.S. Bureau of Labor Statistics (publisher, as the
+     connector's `_citation` gives it), Local Area Unemployment
+     Statistics (survey `LA`). Series `LAUCN060370000000003`,
+     "Unemployment Rate: Los Angeles County, CA (U)", not seasonally
+     adjusted, monthly, January 2020 to December 2024.
+   - URL (the citation's public URL):
+     https://data.bls.gov/pdq/SurveyOutputServlet?series_id=LAUCN060370000000003&years_option=specific_years&from_year=2020&to_year=2024
+     The connector called https://api.bls.gov/publicAPI/v2/timeseries/data/
+   - Date pulled: 2026-12-21 (the citation's `date_accessed`).
+   - Exact request (USAFacts connector, source `bls`):
+
+     ```
+     searchSeries   {"query": "unemployment rate Los Angeles County", "survey": "la"}
+     getSeriesData  {"seriesid": ["LAUCN060370000000003"], "startyear": "2020", "endyear": "2024", "catalog": true}
+     ```
+
+     Then run, from the repo root:
+     `.venv/bin/python workshop-03/pulls/usafacts_unemployment.py`.
+     BLS revises past months, so a later pull may differ slightly.
+   - Disclaimer, from the citation: "This product uses the Bureau of
+     Labor Statistics (BLS) Data API but is not endorsed or certified
+     by BLS. BLS.gov cannot vouch for the data or analyses derived from
+     these data after the data have been retrieved from BLS.gov."
+
+3. Why did this method fit this data?
+   This is a government statistic, a monthly BLS series, and the
+   USAFacts connector is built to answer from government sources like
+   BLS. It found the right series ID with `searchSeries` instead of
+   leaving me to guess one, which BLS warns against, and it returned a
+   citation naming the publisher, a public URL to check against, and
+   the date accessed. I didn't have to write or run my own API script,
+   and unlike a scraped web page, the data came from the agency's API
+   and not from a page that anyone can edit.
+
+4. Did the rows pass through your agent on the way to the file?
+   Yes. The connector returned all 60 months inside its reply to the
+   agent, not to a script or a saved file. The agent wrote that reply
+   into workshop-03/data/usafacts_unemployment_response.json itself,
+   and the script built the CSV from that copy. Of the three pulls,
+   this one passed through the agent the most, which is why checking
+   it against BLS matters.
+
+5. What did you compare to check the data, and what were the two
+   values?
+   I compared the first five months, January to May 2020, in
+   workshop-03/data/usafacts_unemployment.csv with the same months on
+   the BLS page from the citation's public URL
+   (https://data.bls.gov/pdq/SurveyOutputServlet?series_id=LAUCN060370000000003&years_option=specific_years&from_year=2020&to_year=2024).
+   My file: 4.9, 4.8, 6.7, 16.8 and 18.9 percent. The BLS page showed
+   the same five values. They match.
 
 ## Which method first
 

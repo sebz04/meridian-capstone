@@ -4,3 +4,7 @@
 *.xls
 *.parquet
 raw/extract/
+
+# Local secrets and virtual environment
+.env
+.venv/

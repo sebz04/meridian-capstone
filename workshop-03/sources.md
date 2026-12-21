@@ -136,8 +136,11 @@ under "Source notes".
      `.venv/bin/python workshop-03/pulls/largest_companies.py`.
 
 3. Why did this method fit this data?
+   This data is a table on a Wikipedia page, a page laid out for people to read, not an API that returns data for programs. Firecrawl's scrape tool fetches a page and returns it as text, here markdown, with the table in rows and columns a script can read. A short script then pulled the first table out of that text and saved it as a CSV, so no rows were retyped by hand. One page and one table made a single scrape the simplest fit.
 
 4. Did the rows pass through your agent on the way to the file?
+   Yes, partly. The agent called Firecrawl through the MCP connector, so the scrape result came back to the agent and not to a script. The result was too large to show, so Claude Code saved it to a file, and the agent copied that file into workshop-03/data/. The script then made the CSV from the copy, so no rows were retyped. But the agent did read rows while working: the table's header, Walmart, Amazon, UnitedHealth Group and Eli Lilly while it built and checked the CSV, and Meta Platforms when I asked for it.
 
 5. What did you compare to check the data, and what were the two
    values?
+   Meta's Revenue. It matched the revenue of $164,501 (USD millions)

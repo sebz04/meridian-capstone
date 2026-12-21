@@ -160,3 +160,5 @@ Health's market inventory is an ArcGIS layer with its own query
 service, so a script can pull it the same way. I would save Firecrawl
 for data that exists only on a web page, because a page can change,
 the rows pass through the agent, and the request is harder to repeat.
+
+Key check (2026-12-20): workshop-03/pulls/check_key.py searched every file Git would commit (34, tracked and untracked) and every blob, commit and tag in the full Git history for the exact CENSUS_API_KEY value from .env, and found it nowhere.

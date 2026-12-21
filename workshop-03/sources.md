@@ -7,10 +7,10 @@ request. Your agent leaves this section alone.
 
 Section 2, the Census API. The request must name:
 
-- the dataset and year: ____
-- the fields: ____
-- the places: ____
-- who is asking: ____
+- the dataset and year: ACS 5-year 
+- the fields: Total Population, Median Household Income
+- the places: California
+- who is asking: Me
 
 Section 3, the USAFacts connector. You expect the request to name:
 

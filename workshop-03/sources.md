@@ -113,8 +113,12 @@ under "Source notes".
    - URL:
      https://en.wikipedia.org/wiki/List_of_largest_companies_in_the_United_States_by_revenue
    - Date pulled: 2026-12-20. Firecrawl reported `cacheState: hit`,
-     so it served a copy it had stored earlier, not a live fetch. The
-     result doesn't say when that copy was made.
+     so it served a copy it had stored earlier, not a live fetch. Its
+     metadata gives `cachedAt: 2026-12-20T05:25:37.968Z`, and the
+     page's own `dateModified` is 2026-05-15T13:37:11Z.
+   - Revision permalink, from the "Retrieved from" line at the foot of
+     the scraped page (revision 1354288064):
+     https://en.wikipedia.org/w/index.php?title=List_of_largest_companies_in_the_United_States_by_revenue&oldid=1354288064
    - Exact request (Firecrawl scrape tool):
 
      ```
@@ -125,11 +129,11 @@ under "Source notes".
      ```
 
      Firecrawl scrape ID: `01a296ba-2724-754b-8b4a-3140c96eb6dc`.
-     To get the page as it is now and not a cached copy, add
-     `maxAge: 0`. Then run, from the repo root:
+     The URL above is the live article, which can change at any time,
+     so sending it again may not return the same rows. To repeat this
+     exact pull, scrape the revision permalink instead, which always
+     shows revision 1354288064. Then run, from the repo root:
      `.venv/bin/python workshop-03/pulls/largest_companies.py`.
-     The Wikipedia page can change at any time, so a new scrape may
-     not return the same rows.
 
 3. Why did this method fit this data?
 

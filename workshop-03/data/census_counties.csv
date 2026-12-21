@@ -1,0 +1,59 @@
+year,dataset,county_name,state_fips,county_fips,total_population,median_household_income
+2024,ACS 5-year 2020-2024,"Alameda County, California",06,001,1649473,129367
+2024,ACS 5-year 2020-2024,"Alpine County, California",06,003,1616,105521
+2024,ACS 5-year 2020-2024,"Amador County, California",06,005,41428,88044
+2024,ACS 5-year 2020-2024,"Butte County, California",06,007,207929,67928
+2024,ACS 5-year 2020-2024,"Calaveras County, California",06,009,46248,78647
+2024,ACS 5-year 2020-2024,"Colusa County, California",06,011,21984,75672
+2024,ACS 5-year 2020-2024,"Contra Costa County, California",06,013,1165012,127229
+2024,ACS 5-year 2020-2024,"Del Norte County, California",06,015,27107,67058
+2024,ACS 5-year 2020-2024,"El Dorado County, California",06,017,192662,108845
+2024,ACS 5-year 2020-2024,"Fresno County, California",06,019,1016725,74201
+2024,ACS 5-year 2020-2024,"Glenn County, California",06,021,28494,67139
+2024,ACS 5-year 2020-2024,"Humboldt County, California",06,023,134541,61160
+2024,ACS 5-year 2020-2024,"Imperial County, California",06,025,180202,57681
+2024,ACS 5-year 2020-2024,"Inyo County, California",06,027,18739,73991
+2024,ACS 5-year 2020-2024,"Kern County, California",06,029,915075,70210
+2024,ACS 5-year 2020-2024,"Kings County, California",06,031,153298,70995
+2024,ACS 5-year 2020-2024,"Lake County, California",06,033,68152,60621
+2024,ACS 5-year 2020-2024,"Lassen County, California",06,035,30356,67403
+2024,ACS 5-year 2020-2024,"Los Angeles County, California",06,037,9808667,90112
+2024,ACS 5-year 2020-2024,"Madera County, California",06,039,160940,76627
+2024,ACS 5-year 2020-2024,"Marin County, California",06,041,257969,149091
+2024,ACS 5-year 2020-2024,"Mariposa County, California",06,043,17082,68412
+2024,ACS 5-year 2020-2024,"Mendocino County, California",06,045,90244,68092
+2024,ACS 5-year 2020-2024,"Merced County, California",06,047,290201,65510
+2024,ACS 5-year 2020-2024,"Modoc County, California",06,049,8600,59455
+2024,ACS 5-year 2020-2024,"Mono County, California",06,051,13148,99415
+2024,ACS 5-year 2020-2024,"Monterey County, California",06,053,437613,97230
+2024,ACS 5-year 2020-2024,"Napa County, California",06,055,134869,111471
+2024,ACS 5-year 2020-2024,"Nevada County, California",06,057,102481,89882
+2024,ACS 5-year 2020-2024,"Orange County, California",06,059,3165820,116289
+2024,ACS 5-year 2020-2024,"Placer County, California",06,061,419156,115998
+2024,ACS 5-year 2020-2024,"Plumas County, California",06,063,19423,66031
+2024,ACS 5-year 2020-2024,"Riverside County, California",06,065,2478600,93074
+2024,ACS 5-year 2020-2024,"Sacramento County, California",06,067,1594006,92175
+2024,ACS 5-year 2020-2024,"San Benito County, California",06,069,67290,114394
+2024,ACS 5-year 2020-2024,"San Bernardino County, California",06,071,2197104,85478
+2024,ACS 5-year 2020-2024,"San Diego County, California",06,073,3288774,106268
+2024,ACS 5-year 2020-2024,"San Francisco County, California",06,075,830235,140970
+2024,ACS 5-year 2020-2024,"San Joaquin County, California",06,077,797334,92179
+2024,ACS 5-year 2020-2024,"San Luis Obispo County, California",06,079,281555,97446
+2024,ACS 5-year 2020-2024,"San Mateo County, California",06,081,742340,158855
+2024,ACS 5-year 2020-2024,"Santa Barbara County, California",06,083,443701,98161
+2024,ACS 5-year 2020-2024,"Santa Clara County, California",06,085,1902047,164281
+2024,ACS 5-year 2020-2024,"Santa Cruz County, California",06,087,264926,111093
+2024,ACS 5-year 2020-2024,"Shasta County, California",06,089,181436,72636
+2024,ACS 5-year 2020-2024,"Sierra County, California",06,091,2746,63355
+2024,ACS 5-year 2020-2024,"Siskiyou County, California",06,093,43466,59095
+2024,ACS 5-year 2020-2024,"Solano County, California",06,095,451918,100401
+2024,ACS 5-year 2020-2024,"Sonoma County, California",06,097,485040,104674
+2024,ACS 5-year 2020-2024,"Stanislaus County, California",06,099,553990,81468
+2024,ACS 5-year 2020-2024,"Sutter County, California",06,101,98857,79704
+2024,ACS 5-year 2020-2024,"Tehama County, California",06,103,65167,63784
+2024,ACS 5-year 2020-2024,"Trinity County, California",06,105,15860,53002
+2024,ACS 5-year 2020-2024,"Tulare County, California",06,107,478693,71300
+2024,ACS 5-year 2020-2024,"Tuolumne County, California",06,109,54498,77404
+2024,ACS 5-year 2020-2024,"Ventura County, California",06,111,837469,109797
+2024,ACS 5-year 2020-2024,"Yolo County, California",06,113,220564,91752
+2024,ACS 5-year 2020-2024,"Yuba County, California",06,115,84507,76373

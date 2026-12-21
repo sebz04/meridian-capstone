@@ -32,3 +32,108 @@ under "Source notes".
    values?
 
 ## Source notes
+
+### Census API: California counties, population and median household income
+
+1. Which method did the pull use?
+
+   The Census Data API, called from a Python script
+   (`workshop-03/pulls/census_counties.py`) run in the `.venv` virtual
+   environment, with the key loaded from `.env`.
+
+2. What is the source, its URL, the date, and the exact request that
+   would repeat the pull?
+
+   - Source: U.S. Census Bureau, American Community Survey 5-year
+     estimates, 2020-2024 (vintage 2024, dataset `acs/acs5`).
+     Variables `B01003_001E` (total population) and `B19013_001E`
+     (median household income), for all 58 counties in California
+     (state code 06).
+   - URL: https://api.census.gov/data/2024/acs/acs5
+   - Date pulled: 2026-12-20
+   - Exact request (key replaced by KEY):
+
+     ```
+     https://api.census.gov/data/2024/acs/acs5?get=NAME,B01003_001E,B19013_001E&for=county:*&in=state:06&key=KEY
+     ```
+
+   - Script that made it, run from the repo root:
+     `.venv/bin/python workshop-03/pulls/census_counties.py`.
+     The script picks the newest `acs/acs5` vintage from
+     https://api.census.gov/data.json. After a newer ACS 5-year
+     release, it will request that year instead. To repeat this exact
+     pull, use the 2024 request above.
+
+3. Why did this method fit this data?
+   The Census publishes these numbers through an API, so a script can
+   ask for exactly the dataset, year, fields, and places it wants and
+   save the answer straight to a file. The data goes from the Census
+   to the CSV without passing through the AI agent, so nothing can be
+   miscopied or made up on the way. The script is a saved copy of the
+   request, so anyone can run the same pull again and get the same
+   58 rows.
+
+4. Did the rows pass through your agent on the way to the file?
+   No. The script wrote the rows from the API straight to the CSV.
+   The only things it printed, and so the only things the agent saw
+   during the pull, were the request address with the key replaced by
+   KEY and the line "Saved 58 rows." After the pull, the agent did
+   read some rows when it checked the file: the header, Alameda,
+   Alpine, Amador, Yolo, Yuba, and later Los Angeles County.
+
+5. What did you compare to check the data, and what were the two
+   values?
+   I compared Los Angeles County (county 037) in
+   workshop-03/data/census_counties.csv with the Census table B19013,
+   2024 ACS 5-Year Estimates Detailed Tables, on data.census.gov
+   (https://data.census.gov/table/ACSDT5Y2024.B19013?g=050XX00US06037).
+   Median household income: $90,112 in my file and $90,112 in the
+   Census table. They match. Population: 9,808,667 in my file and
+   9,808,667 on data.census.gov. They match. 
+
+### Firecrawl scrape: largest US public companies by revenue
+
+1. Which method did the pull use?
+
+   Firecrawl's scrape tool (`firecrawl_scrape`), markdown format, main
+   content only, called by the agent through the Firecrawl MCP
+   connector. It used 1 credit. Firecrawl saved the result to a file,
+   so the agent copied it unchanged to
+   `workshop-03/data/largest_companies_scrape.json`, and the script
+   `workshop-03/pulls/largest_companies.py` turned the page's first
+   table into `workshop-03/data/largest_companies.csv` (100 rows).
+
+2. What is the source, its URL, the date, and the exact request that
+   would repeat the pull?
+
+   - Source: Wikipedia, "List of largest companies in the United
+     States by revenue", first table: the 100 largest public
+     companies by revenue in 2025 (mostly fiscal year 2024), which
+     the page credits to the Fortune 500 list.
+   - URL:
+     https://en.wikipedia.org/wiki/List_of_largest_companies_in_the_United_States_by_revenue
+   - Date pulled: 2026-12-20. Firecrawl reported `cacheState: hit`,
+     so it served a copy it had stored earlier, not a live fetch. The
+     result doesn't say when that copy was made.
+   - Exact request (Firecrawl scrape tool):
+
+     ```
+     firecrawl_scrape
+       url: https://en.wikipedia.org/wiki/List_of_largest_companies_in_the_United_States_by_revenue
+       formats: ["markdown"]
+       onlyMainContent: true
+     ```
+
+     Firecrawl scrape ID: `01a296ba-2724-754b-8b4a-3140c96eb6dc`.
+     To get the page as it is now and not a cached copy, add
+     `maxAge: 0`. Then run, from the repo root:
+     `.venv/bin/python workshop-03/pulls/largest_companies.py`.
+     The Wikipedia page can change at any time, so a new scrape may
+     not return the same rows.
+
+3. Why did this method fit this data?
+
+4. Did the rows pass through your agent on the way to the file?
+
+5. What did you compare to check the data, and what were the two
+   values?

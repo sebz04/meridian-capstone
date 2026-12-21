@@ -144,3 +144,19 @@ under "Source notes".
 5. What did you compare to check the data, and what were the two
    values?
    Meta's Revenue. It matched the revenue of $164,501 (USD millions)
+
+## Which method first
+
+For the Bristol Farms question, which LA neighborhoods could support
+another store, I would start with the Census Data API, called from a
+Python script. Household income and population by census tract are
+what the American Community Survey publishes. The request names the
+dataset, year, fields and places, so anyone can send it again and get
+the same rows, and the rows go straight from the Census to a file
+without passing through the agent. My county pull already works, and
+asking for every tract in Los Angeles County instead is a small change
+to the places. Grocery store locations come second. LA County Public
+Health's market inventory is an ArcGIS layer with its own query
+service, so a script can pull it the same way. I would save Firecrawl
+for data that exists only on a web page, because a page can change,
+the rows pass through the agent, and the request is harder to repeat.
